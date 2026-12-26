@@ -1,0 +1,45 @@
+{
+  "showSnapshot": true,
+  "lastUpdated": "26 Dec 2026",
+  "allocation": [
+    { "label": "US Equities", "percent": "60%" },
+    { "label": "Gold", "percent": "15%" },
+    { "label": "Crypto", "percent": "15%" },
+    { "label": "Cash", "percent": "10%" }
+  ],
+  "entries": [
+    {
+      "date": "26 Dec 2026",
+      "ticker": "NVDA",
+      "category": "Stocks",
+      "tag": "Accumulate",
+      "buyPrice": "$132.50",
+      "avgPrice": "$124.80",
+      "targetExitPrice": "$175.00",
+      "thesis": "Strong data-center demand and margin durability; adding on pullbacks near support.",
+      "risk": "Hyperscaler capex slowdown or valuation multiple compression."
+    },
+    {
+      "date": "20 Dec 2026",
+      "ticker": "GOOGL",
+      "category": "Stocks",
+      "tag": "Hold",
+      "buyPrice": "$168.00",
+      "avgPrice": "$155.40",
+      "targetExitPrice": "$210.00",
+      "thesis": "Solid cloud growth and search monetization; comfortable holding core position.",
+      "risk": "Regulatory overhang or slower digital ad spend."
+    },
+    {
+      "date": "15 Dec 2026",
+      "ticker": "Gold",
+      "category": "Gold",
+      "tag": "Hold",
+      "buyPrice": "€2,420",
+      "avgPrice": "€2,280",
+      "targetExitPrice": "TBD",
+      "thesis": "Portfolio hedge against macro volatility and currency debasement.",
+      "risk": "Sustained rise in real yields reducing non-yielding asset appeal."
+    }
+  ]
+}
