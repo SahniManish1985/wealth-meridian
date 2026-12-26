@@ -3,9 +3,10 @@ import { Compass } from 'lucide-react';
 import Simulator from '@/components/Simulator';
 import ChatPanel from '@/components/ChatPanel';
 import Cashflow from '@/components/Cashflow';
+import ActivityLog from '@/components/ActivityLog';
 import type { SimInputs } from '@/lib/taxEngine';
 
-type Tab = 'dashboard' | 'cashflow';
+type Tab = 'dashboard' | 'cashflow' | 'activity';
 
 export default function App() {
   const [tab, setTab] = useState<Tab>('dashboard');
@@ -29,6 +30,7 @@ export default function App() {
   const tabs: { key: Tab; label: string }[] = [
     { key: 'dashboard', label: 'Tax & FIRE Simulator' },
     { key: 'cashflow', label: 'Cashflow & Surplus Forecaster' },
+    { key: 'activity', label: 'Thesis & Activity Log' },
   ];
 
   return (
@@ -48,7 +50,7 @@ export default function App() {
                   Wealth Meridian
                 </h1>
                 <p className="text-[11px] font-medium tracking-wide text-teal-700">
-                  AI Irish Tax &amp; Wealth Co-Pilot
+                  AI Irish Tax & Wealth Co-Pilot
                 </p>
               </div>
             </button>
@@ -56,12 +58,12 @@ export default function App() {
               Republic of Ireland · Retail Investor Edition
             </span>
           </div>
-          <nav className="flex gap-1">
+          <nav className="flex gap-1 overflow-x-auto">
             {tabs.map((t) => (
               <button
                 key={t.key}
                 onClick={() => setTab(t.key)}
-                className={`relative px-4 py-2.5 text-[13px] font-semibold transition-colors ${
+                className={`relative whitespace-nowrap px-4 py-2.5 text-[13px] font-semibold transition-colors ${
                   tab === t.key
                     ? 'text-navy-800'
                     : 'text-slate-400 hover:text-navy-600'
@@ -85,9 +87,13 @@ export default function App() {
             <Simulator inputs={inputs} onChange={setInputs} />
             <ChatPanel />
           </div>
-        ) : (
+        ) : tab === 'cashflow' ? (
           <div className="mx-auto max-w-4xl">
             <Cashflow onSimulateSurplus={handleSimulateSurplus} />
+          </div>
+        ) : (
+          <div className="mx-auto max-w-4xl">
+            <ActivityLog />
           </div>
         )}
       </main>
