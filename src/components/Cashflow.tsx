@@ -120,3 +120,4 @@ export default function Cashflow({ onSimulateSurplus }: CashflowProps) {
   return (
     <div className="flex flex-col gap-5 text-slate-100">
       {/* Privacy
+*/}
