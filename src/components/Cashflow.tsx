@@ -181,7 +181,34 @@ export default function Cashflow({ onSimulateSurplus }: CashflowProps) {
                 Category split of your variable spend
               </h4>
               <span
-                className={`rounded-md px-2 py-0.5 text-[11px] font-semibold tabular-nums ${ Math.abs(splitTotalPct - 100) < 0.5 ? 'text-emerald-400' : 'text-amber-400' }`} > {splitTotalPct}\% of variable spend </span> </div> <p className="mt-1 text-[11px] text-slate-400"> Adjust how your variable spend breaks down. Fixed bills stay in Housing/Bills. </p> <div className="mt-3 grid gap-3 sm:grid-cols-2"> {CATEGORIES.filter((c) => c !== 'Housing/Bills').map((cat) => ( <div key={cat}> <div className="mb-1.5 flex items-baseline justify-between"> <label className="text-[11px] font-medium text-slate-300">{cat}</label> <span className="rounded border border-slate-700 bg-[#0b101b] px-1.5 py-0.5 text-[11px] font-semibold tabular-nums text-blue-400"> {Math.round(split[cat] * 100)}\% </span> </div> <input type="range" min={0} max={100} step={1} value={Math.round(split[cat] * 100)} onChange={(e) => setSplitPct(cat, Number(e.target.value))} className="slider-input accent-blue-500" aria-label={`${cat} share of variable spend`}
+                className={`rounded-md px-2 py-0.5 text-[11px] font-semibold tabular-nums ${
+                  Math.abs(splitTotalPct - 100) < 0.5 ? 'text-emerald-400' : 'text-amber-400'
+                }`}
+              >
+                {splitTotalPct}% of variable spend
+              </span>
+            </div>
+            <p className="mt-1 text-[11px] text-slate-400">
+              Adjust how your variable spend breaks down. Fixed bills stay in Housing/Bills.
+            </p>
+            <div className="mt-3 grid gap-3 sm:grid-cols-2">
+              {CATEGORIES.filter((c) => c !== 'Housing/Bills').map((cat) => (
+                <div key={cat}>
+                  <div className="mb-1.5 flex items-baseline justify-between">
+                    <label className="text-[11px] font-medium text-slate-300">{cat}</label>
+                    <span className="rounded border border-slate-700 bg-[#0b101b] px-1.5 py-0.5 text-[11px] font-semibold tabular-nums text-blue-400">
+                      {Math.round(split[cat] * 100)}%
+                    </span>
+                  </div>
+                  <input
+                    type="range"
+                    min={0}
+                    max={100}
+                    step={1}
+                    value={Math.round(split[cat] * 100)}
+                    onChange={(e) => setSplitPct(cat, Number(e.target.value))}
+                    className="slider-input accent-blue-500"
+                    aria-label={`${cat} share of variable spend`}
                   />
                 </div>
               ))}
@@ -216,4 +243,192 @@ export default function Cashflow({ onSimulateSurplus }: CashflowProps) {
                 if (file) void handleFile(file);
               }}
               onClick={() => fileInput.current?.click()}
-              className={`flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed px-6
+              className={`flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed px-6 py-10 text-center transition-colors ${
+                dragOver
+                  ? 'border-blue-500 bg-blue-500/10'
+                  : 'border-slate-700 bg-[#0d1322] hover:border-blue-500/50 hover:bg-blue-500/5'
+              }`}
+            >
+              <UploadCloud className="h-8 w-8 text-blue-400" />
+              <p className="mt-3 text-sm font-medium text-white">
+                Drag & drop your CSV here
+              </p>
+              <p className="mt-1 text-xs text-slate-400">or click to browse</p>
+              <input
+                ref={fileInput}
+                type="file"
+                accept=".csv,text/csv"
+                className="hidden"
+                onChange={(e) => {
+                  const file = e.target.files?.[0];
+                  if (file) void handleFile(file);
+                }}
+              />
+            </div>
+          ) : (
+            <div className="space-y-3">
+              <div className="flex items-center justify-between rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3">
+                <div className="flex items-center gap-2.5">
+                  <CheckCircle2 className="h-5 w-5 text-emerald-400" />
+                  <div>
+                    <p className="text-sm font-semibold text-white">
+                      {csv.transactions.length.toLocaleString('en-IE')} transactions parsed
+                    </p>
+                    <p className="text-xs text-slate-300">
+                      {csv.months.length} month{csv.months.length === 1 ? '' : 's'} of history
+                      {csv.skippedRows > 0 && ` · ${csv.skippedRows} rows skipped (unreadable)`}
+                    </p>
+                  </div>
+                </div>
+                <button
+                  onClick={clearCsv}
+                  className="flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-medium text-slate-300 transition-colors hover:bg-slate-800 hover:text-white"
+                >
+                  <X className="h-3.5 w-3.5" /> Remove
+                </button>
+              </div>
+
+              <div>
+                <div className="mb-2 flex items-baseline justify-between">
+                  <label className="text-xs font-medium text-slate-300">
+                    Monthly Net Income (from statement inflows)
+                  </label>
+                  <span className="rounded-md border border-slate-700 bg-[#0d1322] px-2 py-0.5 text-xs font-semibold tabular-nums text-blue-400">
+                    {formatEur(csvIncome ?? 0)}
+                  </span>
+                </div>
+                <input
+                  type="range"
+                  min={1000}
+                  max={15000}
+                  step={100}
+                  value={csvIncome ?? inputs.monthlyIncome}
+                  onChange={(e) => setCsvIncome(Number(e.target.value))}
+                  className="slider-input accent-blue-500"
+                  aria-label="Monthly Net Income"
+                />
+              </div>
+            </div>
+          )}
+
+          {error && (
+            <div className="mt-3 flex items-start gap-2 rounded-lg border border-rose-500/30 bg-rose-500/10 px-3.5 py-2.5 text-xs text-rose-300">
+              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
+              {error}
+            </div>
+          )}
+        </section>
+      )}
+
+      {/* Outputs */}
+      <section className="grid gap-4 sm:grid-cols-3">
+        <div className="rounded-xl border border-slate-800 bg-[#0b101b] p-4 shadow-xl transition-all hover:-translate-y-0.5 hover:border-slate-700">
+          <div className="flex items-center gap-2">
+            <TrendingDown className="h-4 w-4 text-blue-400" />
+            <span className="text-xs font-semibold text-slate-300">
+              Next-Month Predicted Spend
+            </span>
+          </div>
+          <div className="mt-2 font-display text-xl font-bold tabular-nums text-white">
+            {formatEur(result.totalPredictedSpend)}
+          </div>
+          <div className="mt-1 text-[11px] text-slate-400">
+            Smoothing (α = 0.55) + 3% inflation buffer
+          </div>
+        </div>
+        <div className="rounded-xl border border-blue-500/30 bg-[#0b101b] p-4 shadow-xl transition-all hover:-translate-y-0.5 hover:border-blue-500/50">
+          <div className="flex items-center gap-2">
+            <Wallet className="h-4 w-4 text-blue-400" />
+            <span className="text-xs font-semibold text-slate-300">
+              Projected Investable Surplus
+            </span>
+          </div>
+          <div
+            className={`mt-2 font-display text-xl font-bold tabular-nums ${
+              result.investableSurplus >= 0 ? 'text-emerald-400' : 'text-rose-400'
+            }`}
+          >
+            {formatEur(result.investableSurplus)}
+          </div>
+          <div className="mt-1 text-[11px] text-slate-400">
+            Income − predicted spend, after tax-safe buffer
+          </div>
+        </div>
+        <div className="rounded-xl border border-slate-800 bg-[#0b101b] p-4 shadow-xl transition-all hover:-translate-y-0.5 hover:border-slate-700">
+          <div className="flex items-center gap-2">
+            <Target className="h-4 w-4 text-slate-400" />
+            <span className="text-xs font-semibold text-slate-300">Target Monthly Savings</span>
+          </div>
+          <div className="mt-2 font-display text-xl font-bold tabular-nums text-white">
+            {formatEur(inputs.targetSavings)}
+          </div>
+          <div className="mt-1 text-[11px] text-slate-400">
+            {result.investableSurplus >= inputs.targetSavings
+              ? 'On track — surplus covers your target'
+              : `Shortfall of ${formatEur(inputs.targetSavings - Math.max(result.investableSurplus, 0))}`}
+          </div>
+        </div>
+      </section>
+
+      <section className="rounded-2xl border border-slate-800 bg-[#0b101b] p-6 shadow-xl">
+        <div className="mb-2 flex items-center justify-between">
+          <h3 className="font-display text-base font-semibold text-white">
+            Current vs Forecasted Spend by Category
+          </h3>
+          <span className="rounded-full border border-slate-700 bg-[#0d1322] px-2.5 py-1 text-[11px] font-medium text-blue-300">
+            next-month forecast
+          </span>
+        </div>
+        <ForecastChart forecasts={result.categoryForecasts} />
+      </section>
+
+      {/* CTA */}
+      <div className="flex flex-col items-center gap-2 rounded-2xl border border-blue-500/30 bg-gradient-to-r from-[#0d1b36] to-[#0b101b] p-6 text-center shadow-xl">
+        <p className="text-sm font-medium text-slate-200">
+          {canSimulate
+            ? `You could invest ${formatEur(surplus)}/month — see what it grows to after Irish tax.`
+            : 'Increase your surplus above €100 to run a FIRE simulation.'}
+        </p>
+        <button
+          onClick={() => onSimulateSurplus(surplus)}
+          disabled={!canSimulate}
+          className="group flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white shadow-md shadow-blue-600/20 transition-all hover:bg-blue-500 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50"
+        >
+          Simulate This Surplus in Irish Tax & FIRE Calculator
+          <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+        </button>
+      </div>
+    </div>
+  );
+}
+
+function ModeTab({
+  active,
+  onClick,
+  icon,
+  label,
+}: {
+  active: boolean;
+  onClick: () => void;
+  icon: React.ReactNode;
+  label: string;
+}) {
+  return (
+    <button
+      onClick={onClick}
+      className={`flex flex-1 items-center justify-center gap-2 rounded-lg px-3 py-2.5 text-xs font-semibold transition-all sm:text-sm ${
+        active
+          ? 'bg-blue-600 text-white shadow-sm'
+          : 'text-slate-400 hover:bg-[#0d1322] hover:text-slate-200'
+      }`}
+    >
+      {icon}
+      {label}
+    </button>
+  );
+}
+
+function avg(arr: number[]): number {
+  if (arr.length === 0) return 0;
+  return arr.reduce((a, b) => a + b, 0) / arr.length;
+}
