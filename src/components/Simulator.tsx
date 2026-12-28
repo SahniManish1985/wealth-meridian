@@ -14,8 +14,8 @@ const CARD_STYLES: Record<
   { ring: string; icon: React.ReactNode; note: React.ReactNode }
 > = {
   etf: {
-    ring: 'border-navy-700/20 bg-white',
-    icon: <TrendingUp className="h-4 w-4 text-navy-700" />,
+    ring: 'border-slate-800 bg-[#0b101b] hover:border-slate-700',
+    icon: <TrendingUp className="h-4 w-4 text-blue-400" />,
     note: (
       <span>
         8-yr <InfoTerm term="Deemed Disposal" /> · 35% <InfoTerm term="Exit Tax" />
@@ -23,13 +23,13 @@ const CARD_STYLES: Record<
     ),
   },
   stocks: {
-    ring: 'border-teal-600/25 bg-white',
-    icon: <Wallet className="h-4 w-4 text-teal-700" />,
+    ring: 'border-blue-500/30 bg-[#0b101b] hover:border-blue-500/50',
+    icon: <Wallet className="h-4 w-4 text-emerald-400" />,
     note: '31% CGT · €1,270 annual exemption',
   },
   savings: {
-    ring: 'border-slate-300 bg-white',
-    icon: <PiggyBank className="h-4 w-4 text-slate-500" />,
+    ring: 'border-slate-800 bg-[#0b101b] hover:border-slate-700',
+    icon: <PiggyBank className="h-4 w-4 text-slate-400" />,
     note: (
       <span>
         33% <InfoTerm term="DIRT" /> on all interest
@@ -81,14 +81,14 @@ export default function Simulator({ inputs, onChange }: SimulatorProps) {
     ].join('\n');
 
   return (
-    <div className="flex flex-col gap-5">
-      <section className="rounded-2xl border border-navy-100 bg-white p-6 shadow-sm">
+    <div className="flex flex-col gap-5 text-slate-100">
+      <section className="rounded-2xl border border-slate-800 bg-[#0b101b] p-6 shadow-xl">
         <div className="mb-5 flex items-start justify-between gap-4">
           <div>
-            <h2 className="font-display text-lg font-semibold text-navy-800">
-              Irish Tax &amp; FIRE Simulator
+            <h2 className="font-display text-lg font-semibold text-white">
+              Irish Tax & FIRE Simulator
             </h2>
-            <p className="mt-0.5 text-xs text-slate-500">
+            <p className="mt-0.5 text-xs text-slate-400">
               Model net portfolio value across Ireland's three tax regimes.
             </p>
           </div>
@@ -96,8 +96,8 @@ export default function Simulator({ inputs, onChange }: SimulatorProps) {
             onClick={copySummary}
             className={`flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-medium transition-all duration-200 ${
               copied
-                ? 'bg-teal-600 text-white'
-                : 'bg-navy-700 text-white hover:bg-navy-600 active:scale-95'
+                ? 'bg-emerald-600 text-white'
+                : 'bg-blue-600 text-white hover:bg-blue-500 active:scale-95'
             }`}
           >
             {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
@@ -152,18 +152,18 @@ export default function Simulator({ inputs, onChange }: SimulatorProps) {
             onChange={(v) => set({ savingsRate: v })}
           />
         </div>
-        <p className="mt-3 text-[11px] text-slate-400">
+        <p className="mt-3 text-[11px] text-slate-500">
           The Expected Annual Return drives the ETF and stock scenarios; the Savings Interest
           Rate applies only to the High-Yield Savings (DIRT) scenario.
         </p>
       </section>
 
-      <section className="rounded-2xl border border-navy-100 bg-white p-6 shadow-sm">
+      <section className="rounded-2xl border border-slate-800 bg-[#0b101b] p-6 shadow-xl">
         <div className="mb-2 flex items-center justify-between">
-          <h3 className="font-display text-base font-semibold text-navy-800">
+          <h3 className="font-display text-base font-semibold text-white">
             Net Portfolio Value Over Time
           </h3>
-          <span className="rounded-full bg-navy-50 px-2.5 py-1 text-[11px] font-medium text-navy-600">
+          <span className="rounded-full border border-slate-700 bg-[#0d1322] px-2.5 py-1 text-[11px] font-medium text-blue-300">
             after-tax
           </span>
         </div>
@@ -177,27 +177,27 @@ export default function Simulator({ inputs, onChange }: SimulatorProps) {
           return (
             <div
               key={r.key}
-              className={`relative flex flex-col rounded-xl border p-4 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md ${style.ring}`}
+              className={`relative flex flex-col rounded-xl border p-4 shadow-xl transition-all duration-200 hover:-translate-y-0.5 ${style.ring}`}
             >
               {isBest && (
-                <span className="absolute -top-2.5 right-3 rounded-full bg-teal-600 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-white">
+                <span className="absolute -top-2.5 right-3 rounded-full bg-emerald-600 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-white">
                   Best net
                 </span>
               )}
               <div className="flex items-center gap-2">
                 {style.icon}
-                <span className="text-xs font-semibold text-slate-600">{r.label}</span>
+                <span className="text-xs font-semibold text-slate-300">{r.label}</span>
               </div>
               <div className="mt-2">
                 <div className="text-[10px] font-medium uppercase tracking-wide text-slate-400">
                   Net In-Hand (After Tax)
                 </div>
-                <div className="font-display text-xl font-bold tabular-nums text-navy-800">
+                <div className="font-display text-xl font-bold tabular-nums text-white">
                   {formatEur(r.netValue)}
                 </div>
               </div>
-              <div className="mt-1 text-[11px] text-slate-500">{style.note}</div>
-              <dl className="mt-3 space-y-1.5 border-t border-slate-100 pt-2.5 text-[11px]">
+              <div className="mt-1 text-[11px] text-slate-400">{style.note}</div>
+              <dl className="mt-3 space-y-1.5 border-t border-slate-800/80 pt-2.5 text-[11px]">
                 <MetricRow label="Total Contributed" value={r.totalContributed} />
                 <MetricRow label="Pre-Tax Value (Before Tax)" value={r.grossValue} />
                 <MetricRow
@@ -212,15 +212,15 @@ export default function Simulator({ inputs, onChange }: SimulatorProps) {
                     icon={<TrendingDown className="h-3 w-3" />}
                   />
                 )}
-                <div className="flex items-center justify-between border-t border-slate-100 pt-1.5">
-                  <dt className="font-medium text-slate-500">Net In-Hand (After Tax)</dt>
-                  <dd className="text-sm font-semibold tabular-nums text-teal-700">
+                <div className="flex items-center justify-between border-t border-slate-800/80 pt-1.5">
+                  <dt className="font-medium text-slate-300">Net In-Hand (After Tax)</dt>
+                  <dd className="text-sm font-semibold tabular-nums text-emerald-400">
                     {formatEur(r.netValue)}
                   </dd>
                 </div>
               </dl>
               {r.key === 'savings' && (
-                <p className="mt-2 rounded-md bg-slate-50 px-2.5 py-1.5 text-[10px] leading-relaxed text-slate-500">
+                <p className="mt-2 rounded-md border border-slate-800 bg-[#0d1322] px-2.5 py-1.5 text-[10px] leading-relaxed text-slate-400">
                   Assumes {inputs.savingsRate.toFixed(1)}% annual interest with 33%{' '}
                   <InfoTerm term="DIRT" /> deducted on interest earned.
                 </p>
@@ -230,8 +230,8 @@ export default function Simulator({ inputs, onChange }: SimulatorProps) {
         })}
       </section>
 
-      <div className="flex items-start gap-2 rounded-xl bg-navy-50 px-4 py-3 text-[11px] leading-relaxed text-navy-600">
-        <Info className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+      <div className="flex items-start gap-2 rounded-xl border border-slate-800 bg-[#0d1322] px-4 py-3 text-[11px] leading-relaxed text-slate-400">
+        <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-blue-400" />
         <p>
           <InfoTerm term="Exit Tax" /> on ETFs applies at year 8 (<InfoTerm term="Deemed Disposal" />
           ) and at final disposal. Stocks assume annual harvesting of the €1,270 CGT exemption
@@ -256,7 +256,7 @@ function MetricRow({ label, value, icon }: MetricRowProps) {
         {icon}
         {label}
       </dt>
-      <dd className="font-medium tabular-nums text-slate-600">{formatEur(value)}</dd>
+      <dd className="font-medium tabular-nums text-slate-200">{formatEur(value)}</dd>
     </div>
   );
 }
@@ -275,8 +275,8 @@ function SliderField({ label, value, min, max, step, raw, onChange }: SliderFiel
   return (
     <div>
       <div className="mb-2 flex items-baseline justify-between">
-        <label className="text-xs font-medium text-slate-600">{label}</label>
-        <span className="rounded-md bg-navy-50 px-2 py-0.5 text-xs font-semibold tabular-nums text-navy-700">
+        <label className="text-xs font-medium text-slate-300">{label}</label>
+        <span className="rounded-md border border-slate-700 bg-[#0d1322] px-2 py-0.5 text-xs font-semibold tabular-nums text-blue-400">
           {value}
         </span>
       </div>
@@ -287,10 +287,10 @@ function SliderField({ label, value, min, max, step, raw, onChange }: SliderFiel
         step={step}
         value={raw}
         onChange={(e) => onChange(Number(e.target.value))}
-        className="slider-input"
+        className="slider-input accent-blue-500"
         aria-label={label}
       />
-      <div className="mt-1 flex justify-between text-[10px] text-slate-400">
+      <div className="mt-1 flex justify-between text-[10px] text-slate-500">
         <span>
           {min >= 1000 ? `${min / 1000}k` : min}
           {label === 'Time Horizon'
